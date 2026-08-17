@@ -2,7 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { store } from './store.js';
 
 export function listTodos(userId) {
-  return store.listTodos(userId);
+  return store.listTodos(userId).map((todo) => ({
+    ...todo,
+    owner: store.getUser(todo.ownerId),
+  }));
 }
 
 export function createTodo(userId, input) {
@@ -36,4 +39,3 @@ export function searchTodos(userId, term) {
 export class InputError extends Error {}
 export class NotFoundError extends Error {}
 export class ForbiddenError extends Error {}
-
