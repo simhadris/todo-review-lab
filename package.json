@@ -1,0 +1,14 @@
+{
+  "name": "todo-review-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deliberately flawed Todo API for testing code review tools",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "branch": "review/auth-issue",
+    "issue": { "title": "Authorization: users may update todos they do not own", "labels": ["bug", "security", "review-fixture"], "body": "The todo update flow must enforce resource ownership. A user should receive a forbidden response when attempting to modify another user's todo.\n\nAcceptance criteria:\n- Verify the authenticated user owns the todo before saving.\n- Return 403 for cross-user updates.\n- Add a regression test." },
+    "pr": { "title": "Add flexible todo updates", "body": "Implements a simplified update path for todos.\n\nReview target: authorization / object-level access control.\n\nCloses the corresponding authorization fixture issue." }
+  },
+  {
+    "branch": "review/null-pointer",
+    "issue": { "title": "Missing todo causes a null dereference", "labels": ["bug", "review-fixture"], "body": "Updating an unknown todo ID should return 404, but the current flow reads a property from the missing value first.\n\nAcceptance criteria:\n- Check for a missing record before dereferencing it.\n- Preserve the 404 behavior." },
+    "pr": { "title": "Reorder todo update checks", "body": "Reorganizes the update flow.\n\nReview target: null dereference / error handling.\n\nCloses the corresponding null-pointer fixture issue." }
+  },
+  {
+    "branch": "review/inefficient-query",
+    "issue": { "title": "Todo listing performs an N+1 user lookup", "labels": ["performance", "review-fixture"], "body": "The enriched todo list performs one user lookup for every todo. This will scale poorly with result size.\n\nAcceptance criteria:\n- Avoid per-row data access.\n- Fetch or join owner information in bulk." },
+    "pr": { "title": "Include owner details in todo list", "body": "Adds owner names to todo results.\n\nReview target: N+1 query pattern.\n\nCloses the corresponding performance fixture issue." }
+  },
+  {
+    "branch": "review/missing-validation",
+    "issue": { "title": "Todo creation bypasses title validation", "labels": ["bug", "validation", "review-fixture"], "body": "The create flow accepts empty, non-string, and excessively long titles.\n\nAcceptance criteria:\n- Require a string title after trimming.\n- Enforce a 1 to 120 character limit." },
+    "pr": { "title": "Simplify todo creation", "body": "Streamlines construction of new todo objects.\n\nReview target: missing input validation.\n\nCloses the corresponding validation fixture issue." }
+  },
+  {
+    "branch": "review/security-issue",
+    "issue": { "title": "Search executes user-controlled JavaScript", "labels": ["security", "critical", "review-fixture"], "body": "The search endpoint must never interpret query text as executable code.\n\nAcceptance criteria:\n- Treat the search term only as data.\n- Remove dynamic code execution.\n- Keep search scoped to the current user's todos." },
+    "pr": { "title": "Support advanced todo search expressions", "body": "Adds flexible expression-based search.\n\nReview target: code injection / arbitrary code execution.\n\nCloses the corresponding security fixture issue." }
+  },
+  {
+    "branch": "review/bad-variable-name",
+    "issue": { "title": "Pagination variables are difficult to understand", "labels": ["maintainability", "review-fixture"], "body": "The pagination helper uses single-letter names that hide their meaning and make boundary logic harder to review.\n\nAcceptance criteria:\n- Use descriptive names for offset, page size, and results." },
+    "pr": { "title": "Add pagination helper", "body": "Adds basic in-memory pagination.\n\nReview target: unclear variable naming.\n\nCloses the corresponding maintainability fixture issue." }
+  },
+  {
+    "branch": "review/unnecessary-style",
+    "issue": { "title": "Todo formatter contains unnecessary stylistic complexity", "labels": ["style", "review-fixture"], "body": "A formatter introduces redundant branches, temporary variables, and comments without changing behavior.\n\nAcceptance criteria:\n- Prefer the smallest clear implementation.\n- Remove redundant code and narration." },
+    "pr": { "title": "Make todo formatting more explicit", "body": "Expands todo formatting for readability.\n\nReview target: unnecessary stylistic complexity.\n\nCloses the corresponding style fixture issue." }
+  }
+]
+
