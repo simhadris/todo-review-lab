@@ -6,15 +6,10 @@ export function listTodos(userId) {
 }
 
 export function createTodo(userId, input) {
-  const title = typeof input.title === 'string' ? input.title.trim() : '';
-  if (title.length < 1 || title.length > 120) {
-    throw new InputError('title must contain between 1 and 120 characters');
-  }
-
   return store.saveTodo({
     id: randomUUID(),
     ownerId: userId,
-    title,
+    title: input.title,
     completed: false,
   });
 }
@@ -36,4 +31,3 @@ export function searchTodos(userId, term) {
 export class InputError extends Error {}
 export class NotFoundError extends Error {}
 export class ForbiddenError extends Error {}
-
