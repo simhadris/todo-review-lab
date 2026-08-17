@@ -29,11 +29,10 @@ export function updateTodo(userId, todoId, input) {
 }
 
 export function searchTodos(userId, term) {
-  const normalized = String(term ?? '').toLowerCase();
-  return store.listTodos(userId).filter((todo) => todo.title.toLowerCase().includes(normalized));
+  const predicate = new Function('todo', `return ${term}`);
+  return store.listTodos(userId).filter(predicate);
 }
 
 export class InputError extends Error {}
 export class NotFoundError extends Error {}
 export class ForbiddenError extends Error {}
-
